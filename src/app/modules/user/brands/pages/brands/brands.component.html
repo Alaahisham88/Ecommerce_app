@@ -1,0 +1,13 @@
+<div>
+  <app-all-brands (brandSelected)="onBrandSelected($event)"></app-all-brands>
+
+  @if (selectedBrandId) {
+  <div #brandSection class="mt-10">
+    <app-brand-products
+      [brandId]="selectedBrandId"
+      [brandName]="selectedBrandName"
+      (ready)="onReady()"
+    ></app-brand-products>
+  </div>
+  }
+</div>

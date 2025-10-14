@@ -1,0 +1,35 @@
+@if(control?.errors&&control?.touched) {
+<div
+  class="bg-red-100 border my-3 border-red-400 text-red-700 px-4 py-4 rounded relative"
+>
+  <ul class="list-disc pl-5">
+    @if (control?.getError('required')) {
+    <li>Input is required.</li>
+    } @if (control?.getError('minlength')) {
+    <li>Input must be at least 2 characters long.</li>
+    } @if (control?.getError('maxlength')) {
+    <li>Input must not exceed 20 characters.</li>
+    } @if (control?.getError('email')) {
+    <li>Please enter a valid email address.</li>
+    } @if (control?.getError('pattern')) {
+    <li>
+      Please enter a valid phone number (7–15 digits, may include +, -, or
+      spaces).
+    </li>
+    } @if (control?.getError('minlength')) {
+    <li>Phone number must be at least 7 characters long.</li>
+    } @if (control?.getError('maxlength')) {
+    <li>Phone number must not exceed 15 characters.</li>
+    } @if (control?.getError('pattern')) {
+    <li>
+      Password must contain at least one uppercase letter, one lowercase letter,
+      and one number.
+    </li>
+    } @if (control?.getError('minlength')) {
+    <li>Password must be at least 8 characters long.</li>
+    } @if (control?.getError('maxlength')) {
+    <li>Password must not exceed 20 characters.</li>
+    }
+  </ul>
+</div>
+}

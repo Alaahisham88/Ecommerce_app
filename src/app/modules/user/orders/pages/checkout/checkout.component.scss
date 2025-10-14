@@ -1,0 +1,21 @@
+.checkout-page {
+  font-family: 'Inter', sans-serif;
+
+  input {
+    outline: none;
+    transition: border 0.2s ease;
+  }
+
+  input:focus {
+    border-color: #22c55e; /* main color */
+  }
+
+  button {
+    transition: all 0.3s ease;
+  }
+
+  button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+  }
+}

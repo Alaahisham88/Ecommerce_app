@@ -1,0 +1,27 @@
+<div class="mt-10">
+  <h2 class="text-2xl font-semibold mb-6 text-main text-center">
+    {{ brandName }} Products
+  </h2>
+
+  @if (loading) {
+  <p class="text-center text-gray-500">Loading products...</p>
+  } @else if (products.length === 0) {
+  <p class="text-center text-gray-400">No products found for this brand.</p>
+  } @else {
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+    @for (product of products; track product._id) {
+    <div class="rounded-2xl p-4 bg-white shadow hover:shadow-lg transition">
+      <img
+        [src]="product.imageCover"
+        alt="{{ product.title }}"
+        class="w-full h-40 object-contain mb-3"
+      />
+      <h3 class="text-gray-700 font-medium mb-1 truncate">
+        {{ product.title }}
+      </h3>
+      <p class="text-main font-semibold">${{ product.price }}</p>
+    </div>
+    }
+  </div>
+  }
+</div>

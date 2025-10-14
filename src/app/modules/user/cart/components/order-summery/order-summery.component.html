@@ -1,0 +1,80 @@
+<div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 top-10">
+  <h2 class="text-2xl font-semibold text-gray-900 mb-6 border-b pb-3">
+    Order Summary
+  </h2>
+
+  <!-- 🧾 في صفحة الكارت -->
+  @if (pageType === 'cart') {
+  <ul class="space-y-3 text-sm text-gray-700">
+    <li class="flex justify-between">
+      <span>Subtotal</span>
+      <span class="font-medium">$ {{ subtotal }}</span>
+    </li>
+    <li class="flex justify-between">
+      <span>Shipping</span>
+      <span class="text-main font-semibold">Free</span>
+    </li>
+    <li
+      class="flex justify-between border-t pt-3 text-base font-semibold text-gray-900"
+    >
+      <span>Total</span>
+      <span>${{ total.toFixed(2) }}</span>
+    </li>
+  </ul>
+
+  <div class="mt-6 space-y-3">
+    <button
+      [routerLink]="['/checkout', cartDetails.cartId]"
+      class="w-full bg-main hover:bg-main/77 duration-500 transition-all text-white font-medium py-3 px-4 rounded-lg"
+    >
+      Checkout
+    </button>
+    <button
+      routerLink="/products"
+      class="w-full bg-gray-100 hover:bg-gray-200 duration-500 transition-all text-gray-700 font-medium py-3 px-4 rounded-lg"
+    >
+      Continue Shopping
+    </button>
+  </div>
+
+  <!-- 🛒 في صفحة الشيك آوت -->
+  } @else if (pageType === 'checkout') {
+  <div class="bg-white mt-4 rounded-2xl border border-gray-100 p-5">
+    <h3 class="font-semibold text-gray-900 mb-4">Your Selected Products</h3>
+
+    @for (item of cartDetails.data.products; track item._id) {
+    <div class="flex items-center justify-between py-2 border-b">
+      <div class="flex items-center gap-3">
+        <img
+          [src]="item.product.imageCover"
+          class="w-14 h-14 rounded-lg border object-cover"
+        />
+        <div>
+          <h4 class="font-medium text-gray-800">
+            {{ item.product.title }}
+          </h4>
+          <p class="text-sm text-gray-500">
+            Qty: {{ item.count }} | ${{ item.price }}
+          </p>
+        </div>
+      </div>
+      <p class="font-semibold text-gray-900">${{ item.price }}</p>
+    </div>
+    }
+
+    <div
+      class="flex justify-between items-center mt-4 font-semibold text-gray-900 border-t pt-3"
+    >
+      <span>Total:</span>
+      <span>${{ subtotal }}</span>
+    </div>
+
+    <button
+      routerLink="/cart"
+      class="w-full mt-5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-4 rounded-lg duration-300"
+    >
+      ← Back to Cart
+    </button>
+  </div>
+  }
+</div>

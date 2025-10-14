@@ -1,0 +1,120 @@
+<div class="checkout-page bg-gray-50 min-h-screen p-6">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
+    <!-- 🧾 Left side: Order Summary -->
+    <div>
+      @if (isLoading()) {
+      <div class="text-center text-gray-500 py-10">Loading cart...</div>
+      } @else if (cartDetails()) {
+      <app-order-summery
+        [cartDetails]="cartDetails()!"
+        pageType="checkout"
+      ></app-order-summery>
+
+      } @else {
+      <p class="text-center text-gray-600">Your cart is empty.</p>
+      }
+    </div>
+
+    <!-- 📦 Right side: Checkout Form -->
+    <div class="bg-white rounded-2xl shadow-md p-8">
+      <h2 class="text-2xl font-semibold text-gray-900 mb-6 border-b pb-3">
+        Checkout Details
+      </h2>
+      <form
+        [formGroup]="checkoutForm"
+        (ngSubmit)="onSubmit()"
+        class="space-y-5 max-w-md mx-auto bg-white p-6 rounded-2xl shadow"
+      >
+        <!-- 🏠 Details -->
+        <div>
+          <label class="block mb-1 font-semibold">Details</label>
+          <textarea
+            formControlName="details"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-main/40 focus:outline-none"
+            placeholder="Street, Building..."
+          ></textarea>
+
+          @let detailsControl = checkoutForm.get('details'); @if
+          (detailsControl?.touched && detailsControl?.errors) {
+          <div class="text-red-600 text-sm mt-1 space-y-1">
+            @if (detailsControl.getError('required')) {
+            <p>Details are required.</p>
+            } @if (detailsControl.getError('minlength')) {
+            <p>Details must be at least 5 characters.</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- 📞 Phone -->
+        <div>
+          <label class="block mb-1 font-semibold">Phone</label>
+          <input
+            type="tel"
+            formControlName="phone"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-main/40 focus:outline-none"
+            placeholder="+20 10 0000 0000"
+          />
+
+          @let phoneControl = checkoutForm.get('phone'); @if
+          (phoneControl?.touched && phoneControl?.errors) {
+          <div class="text-red-600 text-sm mt-1 space-y-1">
+            @if (phoneControl.getError('required')) {
+            <p>Phone number is required.</p>
+            } @if (phoneControl.getError('pattern')) {
+            <p>Please enter a valid phone number.</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- 🏙️ City -->
+        <div>
+          <label class="block mb-1 font-semibold">City</label>
+          <input
+            type="text"
+            formControlName="city"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-main/40 focus:outline-none"
+            placeholder="Enter your city"
+          />
+
+          @let cityControl = checkoutForm.get('city'); @if (cityControl?.touched
+          && cityControl?.errors) {
+          <div class="text-red-600 text-sm mt-1">
+            @if (cityControl.getError('required')) {
+            <p>City is required.</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- 🔘 Submit Button -->
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="w-full bg-main text-white py-3 rounded-lg font-medium hover:bg-main/90 transition disabled:opacity-60"
+        >
+          @if (isLoading()) {
+          <span class="flex items-center justify-center gap-2">
+            <span
+              class="loader border-2 border-white border-t-transparent w-4 h-4 rounded-full animate-spin"
+            ></span>
+            Processing...
+          </span>
+          } @else { Pay Now }
+        </button>
+
+        <!-- ✅ Success / ❌ Error Messages -->
+        @if (successMsg()) {
+        <p class="text-green-600 text-center font-medium mt-2">
+          {{ successMsg() }}
+        </p>
+        } @if (errorMsg()) {
+        <p class="text-red-600 text-center font-medium mt-2">
+          {{ errorMsg() }}
+        </p>
+        }
+      </form>
+    </div>
+  </div>
+</div>

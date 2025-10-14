@@ -1,0 +1,18 @@
+<section class="">
+  <h1 class="text-3xl font-bold text-center text-main mb-8">All Categories</h1>
+  <!-- قائمة الكاتيجوريز -->
+  <app-all-categories (categorySelected)="onCategorySelected($event)">
+  </app-all-categories>
+
+  <!-- منطقة الساب كاتيجوريز -->
+  @if (selectedCategoryId) {
+  <div #subSection class="mt-10">
+    <app-sub-categories
+      [categoryId]="selectedCategoryId"
+      [categoryName]="selectedCategoryName"
+      (ready)="onSubReady()"
+    >
+    </app-sub-categories>
+  </div>
+  }
+</section>

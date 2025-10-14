@@ -1,0 +1,115 @@
+<section class="py-6">
+  <div
+    class="grid grid-cols-12 gap-6 md:gap-8 mt-4 items-start px-3 sm:px-4 md:px-0"
+  >
+    <!-- Left side: images -->
+    <div class="col-span-12 md:col-span-4 space-y-6">
+      <!-- Main image -->
+      <div class="relative overflow-hidden rounded-2xl shadow">
+        <img
+          [src]="product.imageCover"
+          alt="main image"
+          class="w-full aspect-[4/5] md:aspect-auto md:max-h-[520px] object-cover transition-transform duration-300 hover:scale-105"
+        />
+
+        @if (product.sold > 0) {
+        <div
+          class="absolute top-2 left-2 bg-main text-white text-xs font-semibold px-3 py-1 rounded-full shadow"
+        >
+          {{ product.sold }} sold
+        </div>
+        }
+      </div>
+
+      <!-- Extra images -->
+      <div class="flex gap-3 justify-center flex-wrap">
+        @for (img of product.images.slice(0, 4); track img) {
+        <img
+          [src]="img"
+          alt="extra image"
+          class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-cover rounded-xl border hover:scale-110 transition-transform cursor-pointer"
+        />
+        }
+      </div>
+    </div>
+
+    <!-- Right side: product details -->
+    <div class="col-span-12 md:col-span-8 mt-6 md:mt-10">
+      <!-- Title -->
+      <h1 class="text-4xl font-bold line-clamp-2 text-gray-900">
+        {{ product.title }}
+      </h1>
+
+      <!-- Category & Subcategory -->
+      <div class="flex flex-wrap gap-2 mt-3">
+        <span
+          class="bg-main/10 text-main text-xs font-semibold px-3 py-1 rounded-full"
+        >
+          {{ product.category.name }}
+        </span>
+        @for (sub of product.subcategory; track sub._id) {
+        <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">
+          {{ sub.name }}
+        </span>
+        }
+      </div>
+
+      <!-- Brand -->
+      <div class="flex items-center gap-2 mt-4">
+        <img
+          [src]="product.brand.image"
+          alt="brand"
+          class="w-8 h-8 rounded-full border object-cover"
+        />
+        <span class="text-gray-500 text-sm font-medium">{{
+          product.brand.name
+        }}</span>
+      </div>
+
+      <!-- Description -->
+      <p class="mt-4 text-gray-700 leading-relaxed">
+        {{ product.description }}
+      </p>
+
+      <!-- Price + Rating -->
+      <div
+        class="flex justify-between items-center my-5 border-t border-b py-3"
+      >
+        <span class="text-2xl font-semibold text-gray-800">
+          {{ product.price }} EGP
+        </span>
+
+        <span class="flex items-center gap-1 text-yellow-500 font-medium">
+          <i class="fa-solid fa-star"></i>
+          <span>{{ product.ratingsAverage }}</span>
+          <span class="text-xs text-gray-400"
+            >({{ product.ratingsQuantity }})</span
+          >
+        </span>
+      </div>
+
+      <!-- Quantity and stock -->
+      @if (product.quantity > 0) {
+      <p class="text-sm text-green-600 font-medium mb-3">
+        In stock: {{ product.quantity }}
+      </p>
+      } @else {
+      <p class="text-sm text-red-600 font-medium mb-3">Out of stock</p>
+      }
+
+      <!-- Add to cart -->
+      <button
+        (click)="onAddToCart()"
+        class="btn bg-green-600 hover:bg-green-700 active:scale-95 transition-transform text-white py-3 w-full rounded-xl font-medium shadow-sm flex justify-center items-center gap-2"
+      >
+        <i class="fa-solid fa-cart-plus"></i>
+        Add to cart
+      </button>
+
+      <!-- Created At -->
+      <!-- <p class="text-xs text-gray-400 mt-3 text-right">
+        Added on {{ product.createdAt | date : "mediumDate" }}
+      </p> -->
+    </div>
+  </div>
+</section>

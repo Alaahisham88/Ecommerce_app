@@ -1,0 +1,43 @@
+{
+  "FOOTER": {
+    "LogoAlt": "logo",
+    "Tagline": "Produits frais, livraison rapide. Vos essentiels du quotidien en un seul endroit.",
+    "QuickLinks": "Liens rapides",
+    "Nav": {
+      "Home": "Accueil",
+      "Products": "Produits",
+      "Categories": "Catégories",
+      "Brands": "Marques"
+    },
+    "Support": "Support",
+    "HelpCenter": "Centre d'aide",
+    "ShippingDelivery": "Expédition et livraison",
+    "ReturnsRefunds": "Retours et remboursements",
+    "ContactUs": "Nous contacter",
+    "StayUpdated": "Restez informé",
+    "SubscribeBlurb": "Abonnez-vous pour recevoir des offres spéciales et des mises à jour.",
+    "EmailPlaceholder": "Votre email",
+    "SubscribeButton": "S'abonner",
+    "Copyright": "© FreshCart. Tous droits réservés.",
+    "PrivacyPolicy": "Politique de confidentialité",
+    "TermsOfService": "Conditions d'utilisation",
+    "Social": {
+      "Facebook": "Facebook",
+      "Instagram": "Instagram",
+      "Twitter": "Twitter",
+      "YouTube": "YouTube"
+    }
+  },
+  "NAVBAR": {
+    "LogoAlt": "logo",
+    "Home": "Accueil",
+    "Products": "Produits",
+    "Categories": "Catégories",
+    "Brands": "Marques",
+    "Language": "Langue",
+
+    "Login": "Connexion",
+    "Register": "Créer un compte",
+    "Logout": "Déconnexion"
+  }
+}

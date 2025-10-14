@@ -1,0 +1,25 @@
+<div
+  id="subcategories-section"
+  class="mt-12 bg-gray-50 p-6 rounded-2xl shadow-inner"
+>
+  <h3 class="text-2xl font-bold text-main mb-6 text-center">
+    {{ categoryName }} Subcategories
+  </h3>
+  @if (loading) {
+  <p class="text-center text-2xl text-main">Loading...</p>
+  }@else { @if (subcategories.length > 0) {
+  <div class="flex flex-wrap gap-4 justify-center">
+    @for (sub of subcategories; track sub._id) {
+    <div
+      class="px-6 py-3 bg-white rounded-xl shadow hover:shadow-md transition-all cursor-pointer text-gray-700 font-medium"
+    >
+      {{ sub.name }}
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="text-center text-gray-400">
+    No subcategories available for this category.
+  </div>
+  } }
+</div>

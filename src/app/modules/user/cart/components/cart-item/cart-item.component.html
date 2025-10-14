@@ -1,0 +1,62 @@
+<div
+  class="bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-all duration-200 animate-[slideUp_0.4s_ease-out] grid grid-cols-12 md:grid-cols-12 items-center px-5 py-2 gap-6"
+>
+  <div class="flex justify-center md:col-span-4 col-span-12">
+    <img
+      [src]="product.product.imageCover"
+      alt="product"
+      class="rounded-lg w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 object-cover"
+    />
+  </div>
+
+  <div class="relative flex flex-col justify-between md:col-span-8 col-span-12">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-900">
+        {{ product.product.title }}
+      </h3>
+      <p class="text-sm text-gray-500 mt-1">
+        Category: {{ product.product.category.name }}
+      </p>
+    </div>
+    <button
+      (click)="onRemoveItem()"
+      class="absolute top-2 right-2 text-red-500 hover:text-red-700 bg-white rounded-full p-1 shadow-sm"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 7L5 7M10 11V17M14 11V17M9 7V4H15V7M5 7L6 19A2 2 0 008 21H16A2 2 0 0018 19L19 7H5Z"
+        />
+      </svg>
+    </button>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+      <div class="flex items-center gap-2">
+        <button
+          (click)="onChangeQty(product.count - 1)"
+          class="px-3 text-xl border border-main rounded-lg text-main transition-all duration-300 hover:bg-main hover:text-white"
+        >
+          −
+        </button>
+        <span class="px-4">{{ product.count }}</span>
+        <button
+          (click)="onChangeQty(product.count + 1)"
+          class="px-3 text-xl border border-main rounded-lg text-main transition-all duration-300 hover:bg-main hover:text-white"
+        >
+          +
+        </button>
+      </div>
+
+      <span class="font-semibold text-gray-900"
+        >Price: {{ product.price }}</span
+      >
+    </div>
+  </div>
+</div>

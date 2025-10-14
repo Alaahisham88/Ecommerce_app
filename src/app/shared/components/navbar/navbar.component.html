@@ -1,0 +1,284 @@
+<nav class="bg-light shadow w-full fixed z-20">
+  <div
+    class="container flex justify-between items-center m-auto py-4 px-4 lg:px-0"
+  >
+    <div class="logo flex items-center">
+      <a routerLink="/">
+        <img
+          src="./images/freshcart-logo.svg"
+          alt="{{ 'NAVBAR.LogoAlt' | translate }}"
+          class="w-full"
+        />
+      </a>
+    </div>
+
+    <div
+      [class.hidden]="!isOpen"
+      class="links lg:static absolute left-0 top-16 bg-light text-gray-600 w-full lg:ms-8 lg:flex lg:flex-row items-center lg:justify-between shadow lg:shadow-none transition-all duration-300"
+    >
+      <ul class="flex-col lg:flex lg:flex-row lg:space-x-6 p-6 lg:p-0">
+        @if(authType=='user'){
+        <li>
+          <a
+            routerLink="/home"
+            routerLinkActive="text-main"
+            class="hover:text-main block py-2"
+            >{{ "NAVBAR.Home" | translate }}</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/products"
+            routerLinkActive="text-main"
+            class="hover:text-main block py-2"
+            >{{ "NAVBAR.Products" | translate }}</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/categories"
+            routerLinkActive="text-main"
+            class="hover:text-main block py-2"
+            >{{ "NAVBAR.Categories" | translate }}</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/brands"
+            routerLinkActive="text-main"
+            class="hover:text-main block py-2"
+            >{{ "NAVBAR.Brands" | translate }}</a
+          >
+        </li>
+        }
+      </ul>
+
+      <ul
+        class="flex-col lg:flex lg:flex-row text-gray-600 items-center lg:space-x-6 lg:ml-6 border-t lg:border-0 p-6 lg:p-0"
+      >
+        @if(authType=='auth'){
+        <li class="relative hidden lg:block">
+          <!-- الزر الرئيسي -->
+          <button
+            (click)="isLangMenuOpen = !isLangMenuOpen"
+            class="flex items-center gap-2 text-main hover:text-white hover:bg-main transition duration-300 p-2 rounded"
+          >
+            {{ "NAVBAR.Language" | translate }}
+            <i class="fa-solid fa-chevron-down text-sm"></i>
+          </button>
+
+          @if (isLangMenuOpen) {
+          <ul
+            class="absolute right-0 mt-2 w-28 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50"
+          >
+            <li>
+              <button
+                (click)="toggleLang('AR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇸🇦 Arabic
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('EN'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇬🇧 English
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('FR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇫🇷 French
+              </button>
+            </li>
+          </ul>
+          }
+        </li>
+        <li class="">
+          <a routerLink="/login" class="text-main block py-2">{{
+            "NAVBAR.Login" | translate
+          }}</a>
+        </li>
+        <li class="">
+          <a routerLink="/register" class="text-main block py-2">{{
+            "NAVBAR.Register" | translate
+          }}</a>
+        </li>
+        }@else {
+
+        <li>
+          <a
+            routerLink="/wishlist"
+            routerLinkActive="text-red-600"
+            class="relative hover:text-red-600 text-gray-500 py-2 hidden lg:block"
+            ><i class="fa-solid fa-heart text-2xl"></i>
+            <div
+              class="absolute inline-flex items-center justify-center w-4 text-xs font-bold text-white bg-red-500 border-white rounded-full -top-1 -end-1"
+            >
+              {{ wishlistCounter }}
+            </div></a
+          >
+        </li>
+
+        <li>
+          <a
+            routerLink="/cart"
+            routerLinkActive="text-main"
+            class="relative hover:text-main text-gray-500 py-2 mx-4 hidden lg:block"
+            ><i class="fa-solid fa-cart-shopping text-2xl"></i>
+            <div
+              class="absolute inline-flex items-center justify-center w-4 text-xs font-bold text-white bg-red-500 border-white rounded-full -top-1 -end-1"
+            >
+              {{ cartCounter }}
+            </div></a
+          >
+        </li>
+        <li class="relative hidden lg:block">
+          <!-- الزر الرئيسي -->
+          <button
+            (click)="isLangMenuOpen = !isLangMenuOpen"
+            class="flex items-center gap-2 text-main hover:text-white hover:bg-main transition duration-300 p-2 rounded"
+          >
+            {{ "NAVBAR.Language" | translate }}
+            <i class="fa-solid fa-chevron-down text-sm"></i>
+          </button>
+
+          @if (isLangMenuOpen) {
+          <ul
+            class="absolute right-0 mt-2 w-28 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50"
+          >
+            <li>
+              <button
+                (click)="toggleLang('AR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇸🇦 Arabic
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('EN'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇬🇧 English
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('FR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇫🇷 French
+              </button>
+            </li>
+          </ul>
+          }
+        </li>
+
+        <li>
+          <a
+            routerLink="/logout"
+            (click)="logout()"
+            class="px-4 text-center block py-2 hover:bg-main hover:text-white transition duration-300 text-main rounded-lg"
+            >{{ "NAVBAR.Logout" | translate }}</a
+          >
+        </li>
+
+        }
+      </ul>
+    </div>
+
+    <div class="flex items-center gap-4 lg:hidden">
+      <ul>
+        <li class="relative">
+          <!-- الزر الرئيسي -->
+          <button
+            (click)="isLangMenuOpen = !isLangMenuOpen"
+            class="flex text-sm items-center gap-2 text-main hover:text-white hover:bg-main transition duration-300 p-2 rounded"
+          >
+            {{ "NAVBAR.Language" | translate }}
+            <i class="fa-solid fa-chevron-down text-sm"></i>
+          </button>
+
+          @if (isLangMenuOpen) {
+          <ul
+            class="absolute right-0 mt-2 w-28 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50"
+          >
+            <li>
+              <button
+                (click)="toggleLang('AR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇸🇦 Arabic
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('EN'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇬🇧 English
+              </button>
+            </li>
+            <li>
+              <button
+                (click)="toggleLang('FR'); isLangMenuOpen = false"
+                class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-main hover:text-white transition duration-200"
+              >
+                🇫🇷 French
+              </button>
+            </li>
+          </ul>
+          }
+        </li>
+      </ul>
+      @if (authType=='user') {
+      <a
+        routerLink="/wishlist"
+        routerLinkActive="text-red-600"
+        class="relative hover:text-red-600 text-gray-500 block"
+        ><i class="fa-solid fa-heart text-2xl"></i>
+        <div
+          class="absolute inline-flex items-center justify-center w-4 text-xs font-bold text-white bg-red-500 border-white rounded-full -top-1 -end-1"
+        >
+          {{ wishlistCounter }}
+        </div></a
+      >
+      <a
+        routerLink="/cart"
+        routerLinkActive="text-main"
+        class="relative hover:text-main text-gray-500 block"
+        ><i class="fa-solid fa-cart-shopping text-2xl"></i>
+        <div
+          class="absolute inline-flex items-center justify-center w-4 text-xs font-bold text-white bg-red-500 border-white rounded-full -top-1 -end-1"
+        >
+          {{ cartCounter }}
+        </div></a
+      >
+
+      }
+
+      <button class="text-gray-600 focus:outline-none" (click)="toggleMenu()">
+        @if (!isOpen) {
+        <i class="fa-solid fa-bars text-[22px]"></i>
+        } @else {
+        <i class="fa-solid fa-close text-[22px]"></i>
+        }
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- <div class="flex items-center space-x-4">
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-tiktok"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-linkedin"></i>
+      <i class="fab fa-youtube"></i>
+      <button class="px-4 py-2 bg-main text-white rounded-lg">SignOut</button>
+    </div> -->

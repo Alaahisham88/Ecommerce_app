@@ -1,0 +1,43 @@
+{
+  "FOOTER": {
+    "LogoAlt": "الشعار",
+    "Tagline": "منتجات طازجة وتوصيل سريع. احتياجاتك اليومية في مكان واحد.",
+    "QuickLinks": "روابط سريعة",
+    "Nav": {
+      "Home": "الرئيسية",
+      "Products": "المنتجات",
+      "Categories": "الأقسام",
+      "Brands": "العلامات التجارية"
+    },
+    "Support": "الدعم",
+    "HelpCenter": "مركز المساعدة",
+    "ShippingDelivery": "الشحن والتسليم",
+    "ReturnsRefunds": "الإرجاع والاسترداد",
+    "ContactUs": "تواصل معنا",
+    "StayUpdated": "ابقَ على اطلاع",
+    "SubscribeBlurb": "اشترك للحصول على عروض خاصة وتحديثات.",
+    "EmailPlaceholder": "بريدك الإلكتروني",
+    "SubscribeButton": "اشترك",
+    "Copyright": "© فريش كارت. جميع الحقوق محفوظة.",
+    "PrivacyPolicy": "سياسة الخصوصية",
+    "TermsOfService": "شروط الخدمة",
+    "Social": {
+      "Facebook": "فيسبوك",
+      "Instagram": "إنستغرام",
+      "Twitter": "تويتر",
+      "YouTube": "يوتيوب"
+    }
+  },
+  "NAVBAR": {
+    "LogoAlt": "الشعار",
+    "Home": "الرئيسية",
+    "Products": "المنتجات",
+    "Categories": "الأقسام",
+    "Brands": "العلامات التجارية",
+    "Language": "اللغات",
+
+    "Login": "تسجيل الدخول",
+    "Register": "إنشاء حساب",
+    "Logout": "تسجيل الخروج"
+  }
+}

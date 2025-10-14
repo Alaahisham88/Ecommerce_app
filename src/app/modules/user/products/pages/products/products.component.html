@@ -1,0 +1,40 @@
+<!-- 🛍️ Products Section -->
+<section>
+  <!-- 🔍 Search Input -->
+  <div class="flex justify-center mb-8">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      placeholder="Search for a product..."
+      class="w-full md:w-1/2 rounded-xl py-3 px-5 shadow-sm focus:outline-none focus:shadow-md focus:shadow-main/40 transition"
+    />
+  </div>
+
+  <!-- 🌀 Loading State -->
+  @if (isLoading) {
+  <div class="text-center py-16 text-gray-500 text-lg">Loading products...</div>
+  }
+
+  <!-- ✅ Products Grid -->
+  @else if (filteredProducts.length > 0) {
+  <div
+    class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+  >
+    @for (product of filteredProducts; track product._id) {
+    <product-card
+      [product]="product"
+      [isInWishlist]="wishlistIds.includes(product._id)"
+      (addToWishList)="addToWishList($event)"
+      (addToCart)="addToCart($event)"
+    ></product-card>
+
+    }
+  </div>
+  }
+
+  <!-- 🚫 No Results -->
+  @else {
+  <p class="text-center text-gray-400 text-lg py-16">No products found.</p>
+  }
+</section>

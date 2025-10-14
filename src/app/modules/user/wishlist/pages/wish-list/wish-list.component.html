@@ -1,0 +1,33 @@
+<section class="container mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold text-gray-800 mb-2">My Wishlist</h1>
+
+  <!-- 🧮 Count -->
+  <p class="text-gray-500 mb-8">You have {{ wishlistDetails.count }} items</p>
+
+  <!-- 🌀 Loading -->
+  @if (!isLoaded) {
+  <div class="text-center text-gray-500 py-16 text-lg">Loading wishlist...</div>
+  }
+
+  <!-- ✅ Wishlist Items -->
+  @else if (wishlistDetails.data.length > 0) {
+  <div
+    class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
+  >
+    @for (item of wishlistDetails.data; track item._id) {
+    <app-wishlist-item
+      [product]="item"
+      (removeItem)="removeItem($event)"
+      (addToCart)="addToCart($event)"
+    ></app-wishlist-item>
+    }
+  </div>
+  }
+
+  <!-- 🚫 Empty Wishlist -->
+  @else {
+  <div class="text-center py-16 text-gray-400 text-lg">
+    Your wishlist is empty
+  </div>
+  }
+</section>

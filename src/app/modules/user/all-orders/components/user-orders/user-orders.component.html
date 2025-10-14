@@ -1,0 +1,47 @@
+<div class="space-y-4">
+  @if (isLoading()) {
+    <div class="text-center text-gray-500">Loading your orders...</div>
+  } @else if (errorMsg()) {
+    <div class="text-center text-red-600">{{ errorMsg() }}</div>
+  } @else if (!orders().length) {
+    <div class="text-center text-gray-600">No orders found.</div>
+  } @else {
+    <div class="grid gap-4">
+      @for (order of orders(); track order._id ?? order.id) {
+        <div class="border rounded-xl p-4 bg-white shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-sm text-gray-500">Order</div>
+              <div class="font-semibold">#{{ order._id || order.id }}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm text-gray-500">Total</div>
+              <div class="font-semibold">{{ order.totalOrderPrice || order.total || 0 }}</div>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-600">
+            <div>Status: <span class="font-medium">{{ order.status || order.paymentStatus || 'N/A' }}</span></div>
+            <div>Payment: <span class="font-medium">{{ order.paymentMethodType || order.paymentMethod || 'N/A' }}</span></div>
+          </div>
+          @if (order.cartItems?.length) {
+            <div class="mt-3">
+              <div class="text-sm text-gray-500 mb-1">Items</div>
+              <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                @for (it of order.cartItems; track it._id ?? it.id) {
+                  <li class="flex items-center gap-3">
+                    <img
+                      [src]="it.product?.imageCover || it.imageCover"
+                      [alt]="it.product?.title || it.title"
+                      class="w-12 h-12 rounded object-cover border"
+                    />
+                    <span>{{ it.product?.title || it.title }} × {{ it.count || it.quantity || 1 }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

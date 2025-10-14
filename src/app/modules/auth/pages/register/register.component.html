@@ -1,0 +1,225 @@
+<section
+  class="min-h-screen flex justify-center items-center py-20 px-4 sm:px-6 lg:px-8"
+>
+  <div class="w-full max-w-md">
+    <!-- Header Section -->
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold text-main">Create Your Account</h2>
+    </div>
+
+    <!-- Signup Form Card -->
+    <div class="bg-white rounded-2xl p-8 border border-gray-300">
+      <form [formGroup]="authForm" (ngSubmit)="getValue()" id="signupForm">
+        <div class="space-y-4">
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-medium text-gray-700"
+            ></label>
+            <input
+              formControlName="name"
+              id="name"
+              name="name"
+              type="text"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Name :"
+            />
+            @let nameControl = authForm.get('name'); @if
+            (nameControl?.errors&&nameControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (nameControl?.getError('required')) {
+                <li>Input is required.</li>
+                } @if (nameControl?.getError('minlength')) {
+                <li>Input must be at least 2 characters long.</li>
+                } @if (nameControl?.getError('maxlength')) {
+                <li>Input must not exceed 20 characters.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-medium text-gray-700"
+            ></label>
+            <input
+              formControlName="email"
+              id="email"
+              name="email"
+              type="email"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Email :"
+            />
+            @let emailControl = authForm.get('email'); @if
+            (emailControl?.errors&&emailControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (emailControl?.getError('required')) {
+                <li>Input is required.</li>
+                } @if (emailControl?.getError('email')) {
+                <li>Please enter a valid email address.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-medium text-gray-700"
+            ></label>
+            <input
+              formControlName="phone"
+              id="phone"
+              name="phone"
+              type="tel"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Phone :"
+            />
+            @let phoneControl = authForm.get('phone'); @if
+            (phoneControl?.errors&&phoneControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (phoneControl?.getError('required')) {
+                <li>Phone number is required.</li>
+                } @if (phoneControl?.getError('pattern')) {
+                <li>
+                  Please enter a valid phone number (7–15 digits, may include +,
+                  -, or spaces).
+                </li>
+                } @if (phoneControl?.getError('minlength')) {
+                <li>Phone number must be at least 7 characters long.</li>
+                } @if (phoneControl?.getError('maxlength')) {
+                <li>Phone number must not exceed 15 characters.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div>
+            <label
+              for="password"
+              class="block text-sm font-medium text-gray-700"
+            ></label>
+            <input
+              formControlName="password"
+              id="password"
+              name="password"
+              type="password"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Password :"
+            />
+            @let passwordControl = authForm.get('password'); @if
+            (passwordControl?.errors && passwordControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (passwordControl?.getError('required')) {
+                <li>Password is required.</li>
+                } @if (passwordControl?.getError('pattern')) {
+                <li>
+                  Password must contain at least one uppercase letter, one
+                  lowercase letter, and one number.
+                </li>
+                } @if (passwordControl?.getError('minlength')) {
+                <li>Password must be at least 8 characters long.</li>
+                } @if (passwordControl?.getError('maxlength')) {
+                <li>Password must not exceed 20 characters.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div>
+            <label
+              for="confirm-password"
+              class="block text-sm font-medium text-gray-700"
+            ></label>
+            <input
+              formControlName="rePassword"
+              id="confirm-password"
+              name="confirm-password"
+              type="password"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Re-password :"
+            />
+            @if
+            (authForm.getError('mismatch')&&authForm.get('rePassword')?.touched)
+            {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                <li>Passwords not match.</li>
+              </ul>
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <button
+            [disabled]="isLoading"
+            class="w-full py-2 px-4 bg-main hover:bg-main/88 transition duration-500 text-white font-semibold rounded-md shadow-sm cursor-pointer"
+          >
+            @if (!isLoading) { Create Account } @else { Loading... }
+          </button>
+        </div>
+
+        @if (successMsg) {
+        <div
+          class="bg-green-100 border my-2 border-green-400 text-green-700 px-3 py-1 rounded relative"
+        >
+          {{ successMsg }}
+        </div>
+        } @if (errorMsg) {
+        <div
+          class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+        >
+          {{ errorMsg }}
+        </div>
+        }
+      </form>
+
+      <!-- Login Link -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Already have an account?
+          <a
+            href="/auth/signin"
+            class="font-medium text-main hover:text-teal-500 transition-colors duration-200"
+          >
+            Sign in
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center">
+      <p class="text-xs text-gray-500 dark:text-gray-400">
+        By signing up, you agree to our
+        <a href="/terms" class="font-medium text-main hover:text-teal-500"
+          >Terms of Service</a
+        >
+        and
+        <a href="/privacy" class="font-medium text-main hover:text-teal-500"
+          >Privacy Policy</a
+        >
+      </p>
+    </div>
+  </div>
+</section>

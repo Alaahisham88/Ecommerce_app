@@ -1,0 +1,41 @@
+<section class="my-12">
+  <!-- العنوان -->
+  <div class="text-start mb-8">
+    <h2 class="text-2xl font-bold text-black mb-2">Shop Popular Categories</h2>
+  </div>
+
+  <!-- السلايدر -->
+  <owl-carousel-o [options]="customOptions" class="py-6">
+    @for (slide of categories; track slide._id) {
+    <ng-template carouselSlide [id]="slide._id">
+      <div
+        class="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 bg-white mx-2"
+      >
+        <!-- الصورة -->
+        <img
+          class="w-full h-60 object-cover transition-transform duration-500 group-hover:scale-110"
+          [src]="slide.image"
+          [alt]="slide.name"
+          [title]="slide.name"
+        />
+
+        <!-- طبقة شفافة عند التحويم -->
+        <div
+          class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        ></div>
+
+        <!-- اسم الفئة -->
+        <div
+          class="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm py-3 text-center transition-all duration-300 translate-y-full group-hover:translate-y-0"
+        >
+          <h3
+            class="text-main font-semibold text-lg line-clamp-1 tracking-wide"
+          >
+            {{ slide.name }}
+          </h3>
+        </div>
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+</section>

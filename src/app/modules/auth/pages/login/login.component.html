@@ -1,0 +1,102 @@
+<section
+  class="min-h-screen flex justify-center items-center px-4 sm:px-6 lg:px-8"
+>
+  <div class="w-full max-w-md">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold text-main">Welcome Back</h2>
+      <p class="text-gray-500 text-sm mt-2">Login to your account</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="bg-white rounded-2xl p-8 border border-gray-300">
+      <form [formGroup]="authForm" (ngSubmit)="getValue()" id="loginForm">
+        <div class="space-y-4">
+          <div>
+            <input
+              formControlName="email"
+              id="email"
+              name="email"
+              type="email"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Email :"
+            />
+            @let emailControl = authForm.get('email'); @if (emailControl?.errors
+            && emailControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (emailControl?.getError('required')) {
+                <li>Email is required.</li>
+                } @if (emailControl?.getError('email')) {
+                <li>Please enter a valid email address.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div>
+            <input
+              formControlName="password"
+              id="password"
+              name="password"
+              type="password"
+              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:shadow-main/44 focus:shadow-md"
+              placeholder="Password :"
+            />
+            @let passwordControl = authForm.get('password'); @if
+            (passwordControl?.errors && passwordControl?.touched) {
+            <div
+              class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+            >
+              <ul class="list-disc pl-5">
+                @if (passwordControl?.getError('required')) {
+                <li>Password is required.</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <button
+            [disabled]="isLoading"
+            class="btn w-full py-2 px-4 bg-main hover:bg-main/88 transition duration-500 text-white font-semibold rounded-md shadow-sm cursor-pointer"
+          >
+            @if (!isLoading) { Login } @else { Loading... }
+          </button>
+        </div>
+
+        @if (successMsg) {
+        <div
+          class="bg-green-100 border my-2 border-green-400 text-green-700 px-3 py-1 rounded relative"
+        >
+          {{ successMsg }}
+        </div>
+        } @if (errorMsg) {
+        <div
+          class="bg-red-100 border my-2 border-red-400 text-red-700 px-3 py-1 rounded relative"
+        >
+          {{ errorMsg }}
+        </div>
+        }
+      </form>
+
+      <!-- Signup Link -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Did you forget password?
+          <a
+            routerLink="/forget-password"
+            class="font-medium text-main hover:text-teal-500 transition-colors duration-200"
+          >
+            Reset Password
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
