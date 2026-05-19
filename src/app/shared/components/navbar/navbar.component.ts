@@ -23,6 +23,11 @@ export class NavbarComponent {
   private translateService = inject(TranslateService);
 
   ngOnInit(): void {
+    // Skip API calls during SSR
+    if (typeof window === 'undefined') {
+      return;
+    }
+
     this.cartService.cartCounter.subscribe({
       next: (res) => {
         this.cartCounter = res;

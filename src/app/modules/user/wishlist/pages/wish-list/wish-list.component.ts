@@ -20,6 +20,10 @@ export class WishListComponent implements OnInit {
   private readonly toaster = inject(ToastrService);
 
   ngOnInit(): void {
+    // Skip API calls during SSR
+    if (typeof window === 'undefined') {
+      return;
+    }
     this.loadWishlistItem();
   }
 
